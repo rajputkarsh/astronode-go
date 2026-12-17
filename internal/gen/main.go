@@ -26,7 +26,8 @@ import (
 
 // skipped operations, with the reason; every other operation must map.
 var skipped = map[string]string{
-	"GET /v1/openapi.json": "the spec itself, not an envelope; the TypeScript and Python SDKs skip it too - use client.Do",
+	"GET /v1/openapi.json":     "the spec itself, not an envelope; the TypeScript and Python SDKs skip it too - use client.Do",
+	"GET /v1/reports/{id}/pdf": "application/pdf, not an envelope - download it from the job's pdf_url (client.Do returns the raw Body)",
 }
 
 var verbs = []string{"get", "post", "put", "patch", "delete"}

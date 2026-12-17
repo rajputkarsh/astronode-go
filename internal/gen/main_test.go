@@ -45,7 +45,8 @@ func TestNamingMatchesTheOtherSDKs(t *testing.T) {
 func writeSpec(t *testing.T, paths string) string {
 	t.Helper()
 	p := filepath.Join(t.TempDir(), "spec.json")
-	body := `{"paths":{"/v1/openapi.json":{"get":{"tags":["Default"]}},` + paths + `}}`
+	// Every skipped operation must exist in a spec, so the helper includes them.
+	body := `{"paths":{"/v1/openapi.json":{"get":{"tags":["Default"]}},"/v1/reports/{id}/pdf":{"get":{"tags":["Reports"]}},` + paths + `}}`
 	if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
 		t.Fatal(err)
 	}
